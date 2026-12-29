@@ -41,3 +41,9 @@ Run the notebook cells in order from the repository directory. Refer to the note
 ## Author
 
 [Kotha Vamshidhar Reddy](https://github.com/Vamshi-Reddy-16) · CSE (AI & ML)
+
+## Model diagnostic utilities
+
+Additional dependency-free functions support binary classification evaluation: `binary_metrics.py` (confusion counts and scores), `stratified_indices.py` (seeded holdout indices), `threshold_analysis.py` (validation threshold comparison), and `calibration.py` (Brier score and probability bins).
+
+Run `python -m unittest test_model_diagnostics -v`. These utilities do not train a new model or report new Titanic results. Fit preprocessing only on training data and select thresholds on validation data, never on final test data.
