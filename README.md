@@ -47,3 +47,5 @@ Run the notebook cells in order from the repository directory. Refer to the note
 Additional dependency-free functions support binary classification evaluation: `binary_metrics.py` (confusion counts and scores), `stratified_indices.py` (seeded holdout indices), `threshold_analysis.py` (validation threshold comparison), and `calibration.py` (Brier score and probability bins).
 
 Run `python -m unittest test_model_diagnostics -v`. These utilities do not train a new model or report new Titanic results. Fit preprocessing only on training data and select thresholds on validation data, never on final test data.
+
+`binary_metrics` also reports specificity and balanced accuracy (undefined when either class is absent). `calibration_summary` reports equal-width expected calibration error (ECE). `ranking_metrics.roc_auc` gives tie-aware ROC AUC without external dependencies and rejects single-class samples.
