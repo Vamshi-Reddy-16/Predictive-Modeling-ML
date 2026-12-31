@@ -16,4 +16,6 @@ def calibration_summary(actual, probabilities, bins=10):
              "observed":sum(a for a,p in g)/len(g),
              "predicted":sum(p for a,p in g)/len(g)}
             for i,g in enumerate(groups) if g]
-    return {"brier":sum((a-p)**2 for a,p in zip(actual,probabilities))/len(actual),"bins":rows}
+    ece = sum(r["count"] * abs(r["observed"] - r["predicted"]) for r in rows) / len(actual)
+    return {"brier":sum((a-p)**2 for a,p in zip(actual,probabilities))/len(actual),
+            "ece": ece, "bins":rows}

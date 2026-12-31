@@ -26,7 +26,10 @@ class DiagnosticsTests(unittest.TestCase):
         self.assertEqual(rows[0]["accuracy"],1)
         self.assertEqual(rows[1]["recall"],0)
     def test_calibration(self):
-        self.assertAlmostEqual(calibration_summary([0,1],[0.2,0.8])["brier"],0.04)
+        result = calibration_summary([0,1],[0.2,0.8])
+        self.assertAlmostEqual(result["brier"],0.04)
+        self.assertAlmostEqual(result["ece"],0.2)
+        self.assertEqual(calibration_summary([0,1],[0,1])["ece"],0)
         self.assertEqual(calibration_summary([1],[1])["bins"][0]["observed"],1)
 
 if __name__ == "__main__":
