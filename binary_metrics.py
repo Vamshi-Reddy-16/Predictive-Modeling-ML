@@ -10,4 +10,6 @@ def binary_metrics(actual, predicted):
     def ratio(n,d):
         return n/d if d else 0.0
     return {"tp":tp,"tn":tn,"fp":fp,"fn":fn,"accuracy":ratio(tp+tn,len(actual)),
-            "precision":ratio(tp,tp+fp),"recall":ratio(tp,tp+fn),"f1":ratio(2*tp,2*tp+fp+fn)}
+            "precision":ratio(tp,tp+fp),"recall":ratio(tp,tp+fn),"f1":ratio(2*tp,2*tp+fp+fn),
+            "specificity":ratio(tn,tn+fp),
+            "balanced_accuracy":(ratio(tp,tp+fn)+ratio(tn,tn+fp))/2 if tp+fn and tn+fp else None}

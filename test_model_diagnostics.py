@@ -9,6 +9,9 @@ class DiagnosticsTests(unittest.TestCase):
         m=binary_metrics([1,1,0,0],[1,0,1,0])
         self.assertEqual(m["f1"],0.5)
         self.assertEqual(m["fp"],1)
+        self.assertEqual(m["specificity"], 0.5)
+        self.assertEqual(m["balanced_accuracy"], 0.5)
+        self.assertIsNone(binary_metrics([0], [0])["balanced_accuracy"])
         with self.assertRaises(ValueError):
             binary_metrics([],[])
     def test_split(self):
